@@ -26,7 +26,7 @@ API para crear el catálogo (deducción: usa la misma API).
 Por qué: los archivos crudos quedan gobernados por Unity Catalog (permisos y linaje desde el
 origen), como recomienda Databricks. Es compartido porque todos los desarrolladores leen los
 mismos archivos y ninguno los modifica.
-Descartado: una ruta suelta en el storage, sin gobierno. En Chevron sería un *external location*
+Descartado: una ruta suelta en el storage, sin gobierno. En Azure sería un *external location*
 sobre ADLS Gen2, donde deja los archivos Data Factory.
 Por qué no va en el bundle del proyecto:
 - En `mode: development` el bundle le pone a cada esquema el prefijo del usuario, así que cada
@@ -351,8 +351,8 @@ prod, el job corre cuando llega una entrega.
 **D46 · GitHub entra con OAuth M2M (client id y secret del service principal).**
 Por qué: lo ideal es OIDC (*workload identity federation*), sin secretos guardados, como el OIDC
 del proyecto de AWS. Pero Databricks pide una política de federación en la cuenta, y Free
-Edition no da acceso a la cuenta. Es una deducción: falta confirmarlo intentándolo. El secret lo
-genera y lo carga en GitHub Luis, nunca pasa por el chat.
+Edition no da acceso a la cuenta. Es una deducción: falta confirmarlo intentándolo. El secret se
+genera y se carga a mano en GitHub.
 El secret es *scoped*: solo puede usar las APIs que el deploy necesita (`workspace`, `jobs`,
 `pipelines`, `unity-catalog`, `scim` y `access-management`), no todas (`all-apis`, el valor por
 defecto, que Databricks desaconseja). La lista sale de cruzar lo que hace un deploy con la tabla
@@ -377,7 +377,7 @@ verde antes del merge ni pedir una aprobación antes de prod. Queda como regla d
 plan pago, o en Azure DevOps con *branch policies* y *approvals*, se obliga.
 
 **D49 · El equivalente en Azure DevOps queda escrito, no corrido.**
-Por qué: el aviso de Chevron pide Azure DevOps. `ci/azure-pipelines.yml` hace lo mismo: CI en el
+Por qué: muchas empresas usan Azure DevOps. `ci/azure-pipelines.yml` hace lo mismo: CI en el
 pull request y CD en `main`, con un *environment* que puede pedir aprobación.
 
 **Pospuesto:** *liquid clustering* (las tablas son chicas) y actualizar la CLI local (v0.283.0;
